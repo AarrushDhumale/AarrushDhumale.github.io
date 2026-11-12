@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 240" width="900" height="240">
+  <!-- Sample "hand-drawn" diagram. Real ones: export from Excalidraw with dark mode on (the font is embedded). -->
+  <g fill="none" stroke="#e3e6ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 62 C110 58 190 60 238 63 C241 100 239 140 236 170 C160 173 90 171 30 168 C28 130 30 95 32 62 Z"/>
+    <path d="M338 58 C420 61 500 57 562 60 C565 98 563 140 560 172 C480 170 400 173 335 170 C333 130 336 95 338 58 Z" stroke="#8ab4f8"/>
+    <path d="M662 62 C740 60 810 62 868 64 C870 100 868 138 866 168 C800 171 720 169 660 166 C658 130 660 96 662 62 Z"/>
+    <path d="M244 116 C270 114 300 117 326 115"/><path d="M314 106 L328 115 L314 125"/>
+    <path d="M568 116 C594 118 624 115 650 116"/><path d="M638 106 L652 116 L638 126"/>
+    <path d="M764 172 C760 200 600 214 450 212 C300 210 150 204 136 176" stroke-dasharray="6 7" stroke="#959bab"/>
+    <path d="M128 188 L136 174 L146 188" stroke="#959bab"/>
+  </g>
+  <g font-family="'Comic Sans MS', 'Segoe Print', cursive" fill="#e3e6ee" text-anchor="middle">
+    <text x="134" y="106" font-size="24" font-weight="700">markdown</text>
+    <text x="134" y="136" font-size="16" fill="#959bab">_posts/*.md</text>
+    <text x="449" y="106" font-size="24" font-weight="700" fill="#8ab4f8">Jekyll</text>
+    <text x="449" y="136" font-size="16" fill="#959bab">layouts + includes</text>
+    <text x="764" y="106" font-size="24" font-weight="700">GitHub Pages</text>
+    <text x="764" y="136" font-size="16" fill="#959bab">static HTML</text>
+    <text x="450" y="232" font-size="16" fill="#959bab">git push rebuilds the site</text>
+  </g>
+</svg>

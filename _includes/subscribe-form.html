@@ -1,0 +1,11 @@
+{% if site.followit_action != "" %}
+<form class="subscribe-form" action="{{ site.followit_action }}" method="post" target="_blank">
+  <label for="email-{{ include.id | default: 'post' }}">Get new posts by email</label>
+  <div class="subscribe-row">
+    <input id="email-{{ include.id | default: 'post' }}" type="email" name="email" required placeholder="you@example.com" autocomplete="email">
+    <button class="btn" type="submit">Subscribe</button>
+  </div>
+</form>
+{% else %}
+<p class="subscribe-note">Follow new posts with the <a href="{{ '/feed.xml' | relative_url }}">RSS feed</a>.</p>
+{% endif %}

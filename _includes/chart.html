@@ -1,0 +1,25 @@
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+  // Usage in a post:
+  // <div class="chart"><canvas data-chart='{"type":"line","data":{...},"options":{...}}'></canvas></div>
+  (function () {
+    var css = getComputedStyle(document.documentElement);
+    var v = function (n) { return css.getPropertyValue(n).trim(); };
+    var palette = [v("--accent"), "#f2c14e", "#7ee787", "#ff8f70", "#c4a7f5"];
+    Chart.defaults.color = v("--muted");
+    Chart.defaults.borderColor = v("--border");
+    Chart.defaults.font.family = "Crimson Pro, Georgia, serif";
+    Chart.defaults.font.size = 15;
+    Chart.defaults.maintainAspectRatio = false;
+    document.querySelectorAll("canvas[data-chart]").forEach(function (c) {
+      var cfg = JSON.parse(c.dataset.chart);
+      (cfg.data.datasets || []).forEach(function (d, i) {
+        var col = palette[i % palette.length];
+        if (!d.borderColor) d.borderColor = col;
+        if (!d.backgroundColor) d.backgroundColor = cfg.type === "bar" ? col : col + "33";
+        if (d.pointRadius === undefined && cfg.type !== "bar") d.pointRadius = 3;
+      });
+      new Chart(c, cfg);
+    });
+  })();
+</script>

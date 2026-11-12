@@ -1,0 +1,51 @@
+title: Aarrush Dhumale
+description: notes on ML systems and research
+url: https://aarrushdhumale.github.io
+baseurl: ""
+lang: en
+
+author:
+  name: Aarrush Dhumale
+
+social:
+  github: AarrushDhumale
+  linkedin: https://www.linkedin.com/in/aarrush-dhumale-521242329
+  # Leave empty to hide. Set to a path like /assets/resume.pdf after adding a
+  # copy WITHOUT your phone number and CGPA.
+  resume: ""
+
+# Email subscriptions: create a free form at https://follow.it, paste the form's
+# action URL here, and the "Get new posts by email" box appears. Empty = RSS only.
+followit_action: ""
+
+permalink: /:title/
+words_per_minute: 200
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  syntax_highlighter: rouge
+  math_engine: mathjax   # outputs \( \) / \[ \]; KaTeX renders them in the browser
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+feed:
+  path: feed.xml
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+  - scope: { path: "" }
+    values: { layout: page }
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - posts-src
+  - vendor
+  - .bundle

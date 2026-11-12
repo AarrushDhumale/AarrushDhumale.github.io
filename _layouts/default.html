@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+{% include head.html %}
+</head>
+<body>
+<div class="site">
+  <header class="site-header">
+    {% if page.layout == "home" %}<span></span>{% else %}<a class="site-name" href="{{ '/' | relative_url }}">{{ site.title }}</a>{% endif %}
+    <nav class="top-links">
+      {% assign nav = "projects,subscribe,profile" | split: "," %}
+      {% for item in nav %}
+        {% capture href %}/{{ item }}/{% endcapture %}
+        <a href="{{ href | relative_url }}"{% if page.url == href %} class="current" aria-current="page"{% endif %}>{{ item }}</a>
+      {% endfor %}
+    </nav>
+  </header>
+  <main>
+    {{ content }}
+  </main>
+</div>
+</body>
+</html>

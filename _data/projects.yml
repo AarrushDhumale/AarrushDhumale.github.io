@@ -1,0 +1,21 @@
+# One entry per project, newest first.
+# Fields: title, dates, tags, summary (optional, 1-3 sentences), links (optional: post, repo)
+# Leave summary empty until the write-up exists; the page shows "Write-up coming soon."
+
+- title: RL-Based GPU Kernel Co-Scheduler
+  dates: Jul 2026 – present
+  tags: [reinforcement learning, CUDA, GPU scheduling]
+  summary: ""
+  links: {}
+
+- title: Efficient Attention and Adaptive Diffusion Sampling for Transformers
+  dates: Apr 2026 – Jun 2026
+  tags: [transformers, attention, diffusion]
+  summary: ""
+  links: {}
+
+- title: "F1sights: Agentic AI for Conversational F1 Analytics"
+  dates: Apr 2026 – present
+  tags: [agentic AI, LLMs, data analysis]
+  summary: ""
+  links: {}

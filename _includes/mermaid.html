@@ -1,0 +1,25 @@
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>
+  // ```mermaid fences come out as <div class="language-mermaid highlighter-rouge"><pre><code>…;
+  // turn them into mermaid blocks
+  document.querySelectorAll(".language-mermaid").forEach(function (block) {
+    var div = document.createElement("div");
+    div.className = "mermaid";
+    div.textContent = block.textContent;
+    (block.closest(".highlighter-rouge") || block).replaceWith(div);
+  });
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: "base",
+    themeVariables: {
+      darkMode: true,
+      background: "#101218",
+      primaryColor: "#181b24",
+      primaryBorderColor: "#8ab4f8",
+      primaryTextColor: "#e3e6ee",
+      lineColor: "#959bab",
+      fontFamily: "Crimson Pro, Georgia, serif",
+      fontSize: "17px"
+    }
+  });
+</script>

@@ -1,0 +1,12 @@
+{%- comment -%}
+Usage: {% include figure.html src="diagram.svg" size="wide" alt="..." caption="..." width="600" %}
+- src: a file in assets/posts/<post-slug>/ (or a full path starting with /)
+- size: wide (breaks out of the text column) | medium | small | omit for text width
+- width: optional fixed pixel width, handy for screenshots
+{%- endcomment -%}
+{%- assign fig_src = include.src -%}
+{%- unless fig_src contains "/" -%}{%- capture fig_src -%}/assets/posts/{{ page.slug }}/{{ include.src }}{%- endcapture -%}{%- endunless -%}
+<figure class="fig{% if include.size %} fig-{{ include.size }}{% endif %}">
+  <img src="{{ fig_src | relative_url }}" alt="{{ include.alt | default: include.caption | escape }}" loading="lazy"{% if include.width %} style="width:{{ include.width }}px"{% endif %}>
+  {% if include.caption %}<figcaption>{{ include.caption | markdownify | remove: '<p>' | remove: '</p>' | strip }}</figcaption>{% endif %}
+</figure>
