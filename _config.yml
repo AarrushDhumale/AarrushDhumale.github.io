@@ -10,9 +10,8 @@ author:
 social:
   github: AarrushDhumale
   linkedin: https://www.linkedin.com/in/aarrush-dhumale-521242329
-  # Leave empty to hide. Set to a path like /assets/resume.pdf after adding a
-  # copy WITHOUT your phone number and CGPA.
-  resume: ""
+  # Public copy: no phone, email or CGPA. Leave empty to hide.
+  resume: /assets/resume.pdf
 
 # Email subscriptions: create a free form at https://follow.it, paste the form's
 # action URL here, and the "Get new posts by email" box appears. Empty = RSS only.

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" width="960" height="330" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+<defs><marker id="a-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#8ab4f8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="a-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#7ee7c7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="a-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#e6b673" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="a-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#d2a8ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="a-coral" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#f28b82" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="a-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#959bab" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<text x="30" y="30" font-size="11.5" fill="#959bab" font-weight="700" text-anchor="start" letter-spacing="1.4">SHRINK FIRST, SUMMARISE LAST</text>
+<text x="30" y="52" font-size="14" fill="#959bab" font-weight="400" text-anchor="start">Characters sent over 12 iterations of the offline benchmark.</text>
+<text x="30" y="102" font-size="14.5" fill="#e3e6ee" font-weight="600" text-anchor="start">Full history</text>
+<text x="30" y="120" font-size="12" fill="#959bab" font-weight="400" text-anchor="start">as it stands</text>
+<rect x="230" y="82" width="600.0" height="36" rx="7" fill="#959bab" fill-opacity="0.9" stroke="none" stroke-width="0"/>
+<text x="842.0" y="106" font-size="14.5" fill="#e3e6ee" font-weight="700" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace">279,398</text>
+<text x="30" y="164" font-size="14.5" fill="#e3e6ee" font-weight="600" text-anchor="start">Drop repeated reads</text>
+<text x="30" y="182" font-size="12" fill="#959bab" font-weight="400" text-anchor="start">same file read twice</text>
+<rect x="230" y="144" width="361.34689582602596" height="36" rx="7" fill="#8ab4f8" fill-opacity="0.9" stroke="none" stroke-width="0"/>
+<text x="603.346895826026" y="168" font-size="14.5" fill="#e3e6ee" font-weight="700" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace">168,266</text>
+<text x="30" y="226" font-size="14.5" fill="#e3e6ee" font-weight="600" text-anchor="start">Trim stale results</text>
+<text x="30" y="244" font-size="12" fill="#959bab" font-weight="400" text-anchor="start">old tool output shortened</text>
+<rect x="230" y="206" width="231.19922118268562" height="36" rx="7" fill="#7ee7c7" fill-opacity="0.9" stroke="none" stroke-width="0"/>
+<text x="473.1992211826856" y="230" font-size="14.5" fill="#e3e6ee" font-weight="700" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace">107,661</text>
+<text x="790" y="144" font-size="15" fill="#8ab4f8" font-weight="700" text-anchor="start">40% less</text>
+<text x="790" y="206" font-size="15" fill="#7ee7c7" font-weight="700" text-anchor="start">61% less in total</text>
+<rect x="30" y="270" width="900" height="44" rx="10" fill="none" stroke="#e6b673" stroke-width="1.4" stroke-dasharray="5 5"/>
+<text x="48" y="297" font-size="14.5" fill="#e6b673" font-weight="700" text-anchor="start">Still too big?</text>
+<text x="160" y="297" font-size="13.5" fill="#959bab" font-weight="400" text-anchor="start">Ask a model to summarise the older turns. Keep the recent ones. Never split a tool request from its result.</text>
+</svg>

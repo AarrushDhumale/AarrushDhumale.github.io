@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 690" width="960" height="690" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+<defs><marker id="a-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#8ab4f8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="a-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#7ee7c7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="a-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#e6b673" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="a-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#d2a8ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="a-coral" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#f28b82" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="a-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#959bab" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<text x="30" y="28" font-size="11.5" fill="#959bab" font-weight="700" text-anchor="start" letter-spacing="1.4">INTERFACES</text>
+<rect x="30" y="40" width="182" height="62" rx="10" fill="#181b24" stroke="#2b3040" stroke-width="1.2"/>
+<text x="121.0" y="68.0" font-size="15" fill="#e3e6ee" font-weight="600" text-anchor="middle">Full-screen TUI</text>
+<text x="121.0" y="87.0" font-size="12.5" fill="#959bab" font-weight="400" text-anchor="middle">Textual</text>
+<rect x="224" y="40" width="182" height="62" rx="10" fill="#181b24" stroke="#2b3040" stroke-width="1.2"/>
+<text x="315.0" y="68.0" font-size="15" fill="#e3e6ee" font-weight="600" text-anchor="middle">Plain REPL</text>
+<text x="315.0" y="87.0" font-size="12.5" fill="#959bab" font-weight="400" text-anchor="middle">ANSI terminal</text>
+<rect x="418" y="40" width="182" height="62" rx="10" fill="#181b24" stroke="#2b3040" stroke-width="1.2"/>
+<text x="509.0" y="68.0" font-size="15" fill="#e3e6ee" font-weight="600" text-anchor="middle">Headless</text>
+<text x="509.0" y="87.0" font-size="12.5" fill="#959bab" font-weight="400" text-anchor="middle">haaarrr -p &quot;task&quot;</text>
+<path d="M315 102 L315 142" fill="none" stroke="#959bab" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-muted)"/>
+<text x="327" y="127" font-size="12.5" fill="#959bab" font-weight="400" text-anchor="start">task in, events out</text>
+<rect x="30" y="142" width="570" height="214" rx="14" fill="none" stroke="#8ab4f8" stroke-width="1.4" stroke-dasharray="5 5"/>
+<text x="46" y="166" font-size="11.5" fill="#8ab4f8" font-weight="700" text-anchor="start" letter-spacing="1.4">AGENT CORE</text>
+<rect x="46" y="180" width="208" height="78" rx="10" fill="#1f2330" stroke="#8ab4f8" stroke-width="1.6"/>
+<text x="150.0" y="216.0" font-size="17" fill="#e3e6ee" font-weight="600" text-anchor="middle">Agent loop</text>
+<text x="150.0" y="235.0" font-size="12.5" fill="#959bab" font-weight="400" text-anchor="middle">ask, run tools, repeat</text>
+<rect x="268" y="180" width="150" height="78" rx="10" fill="#181b24" stroke="#2b3040" stroke-width="1.2"/>
+<text x="343.0" y="216.0" font-size="15" fill="#e3e6ee" font-weight="600" text-anchor="middle">Workflows</text>
+<text x="343.0" y="235.0" font-size="12.5" fill="#959bab" font-weight="400" text-anchor="middle">6 patterns</text>
+<rect x="432" y="180" width="152" height="78" rx="10" fill="#181b24" stroke="#2b3040" stroke-width="1.2"/>
+<text x="508.0" y="216.0" font-size="15" fill="#e3e6ee" font-weight="600" text-anchor="middle">Subagents</text>
+<text x="508.0" y="235.0" font-size="12.5" fill="#959bab" font-weight="400" text-anchor="middle">scoped child agents</text>
+<rect x="46" y="272" width="160" height="66" rx="10" fill="#181b24" stroke="#2b3040" stroke-width="1.2"/>
+<text x="126.0" y="302.0" font-size="15" fill="#e3e6ee" font-weight="600" text-anchor="middle">Sessions</text>
+<text x="126.0" y="321.0" font-size="12.5" fill="#959bab" font-weight="400" text-anchor="middle">append-only JSONL</text>
+<rect x="220" y="272" width="170" height="66" rx="10" fill="#181b24" stroke="#2b3040" stroke-width="1.2"/>
+<text x="305.0" y="302.0" font-size="15" fill="#e3e6ee" font-weight="600" text-anchor="middle">Compaction</text>
+<text x="305.0" y="321.0" font-size="12.5" fill="#959bab" font-weight="400" text-anchor="middle">shorten, then summarise</text>
+<rect x="404" y="272" width="180" height="66" rx="10" fill="#181b24" stroke="#2b3040" stroke-width="1.2"/>
+<text x="494.0" y="302.0" font-size="15" fill="#e3e6ee" font-weight="600" text-anchor="middle">Router</text>
+<text x="494.0" y="321.0" font-size="12.5" fill="#959bab" font-weight="400" text-anchor="middle">local model, then remote</text>
+<text x="730" y="166" font-size="11.5" fill="#959bab" font-weight="700" text-anchor="start" letter-spacing="1.4">MODEL PROVIDERS</text>
+<rect x="710" y="142" width="220" height="214" rx="14" fill="none" stroke="#2b3040" stroke-width="1.2"/>
+<rect x="724" y="178" width="192" height="48" rx="10" fill="#181b24" stroke="#2b3040" stroke-width="1.2"/>
+<text x="820.0" y="199.0" font-size="14" fill="#e3e6ee" font-weight="600" text-anchor="middle">OpenRouter</text>
+<text x="820.0" y="218.0" font-size="12.5" fill="#959bab" font-weight="400" text-anchor="middle">default</text>
+<rect x="724" y="234" width="192" height="48" rx="10" fill="#181b24" stroke="#2b3040" stroke-width="1.2"/>
+<text x="820.0" y="255.0" font-size="14" fill="#e3e6ee" font-weight="600" text-anchor="middle">Anthropic API</text>
+<text x="820.0" y="274.0" font-size="12.5" fill="#959bab" font-weight="400" text-anchor="middle">native adapter</text>
+<rect x="724" y="290" width="192" height="48" rx="10" fill="#181b24" stroke="#2b3040" stroke-width="1.2"/>
+<text x="820.0" y="311.0" font-size="14" fill="#e3e6ee" font-weight="600" text-anchor="middle">Local model</text>
+<text x="820.0" y="330.0" font-size="12.5" fill="#959bab" font-weight="400" text-anchor="middle">Ollama-compatible</text>
+<path d="M600 232 L706 232" fill="none" stroke="#8ab4f8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-blue)"/>
+<path d="M706 268 L600 268" fill="none" stroke="#8ab4f8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-blue)"/>
+<text x="653" y="222" font-size="12" fill="#959bab" font-weight="400" text-anchor="middle">request</text>
+<text x="653" y="288" font-size="12" fill="#959bab" font-weight="400" text-anchor="middle">stream</text>
+<path d="M315 356 L315 396" fill="none" stroke="#959bab" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-muted)"/>
+<text x="327" y="381" font-size="12.5" fill="#959bab" font-weight="400" text-anchor="start">every tool call</text>
+<rect x="30" y="396" width="570" height="100" rx="14" fill="none" stroke="#e6b673" stroke-width="1.4" stroke-dasharray="5 5"/>
+<text x="46" y="420" font-size="11.5" fill="#e6b673" font-weight="700" text-anchor="start" letter-spacing="1.4">GUARDRAILS</text>
+<rect x="46" y="436" width="100" height="44" rx="7" fill="#1f2330" stroke="#2b3040" stroke-width="1.2"/>
+<text x="96.0" y="455" font-size="12.5" fill="#e3e6ee" font-weight="600" text-anchor="middle">Permission</text>
+<text x="96.0" y="471" font-size="12.5" fill="#e3e6ee" font-weight="600" text-anchor="middle">rules</text>
+<rect x="154" y="436" width="100" height="44" rx="7" fill="#1f2330" stroke="#2b3040" stroke-width="1.2"/>
+<text x="204.0" y="455" font-size="12.5" fill="#e3e6ee" font-weight="600" text-anchor="middle">Shell</text>
+<text x="204.0" y="471" font-size="12.5" fill="#e3e6ee" font-weight="600" text-anchor="middle">classifier</text>
+<rect x="262" y="436" width="100" height="44" rx="7" fill="#1f2330" stroke="#2b3040" stroke-width="1.2"/>
+<text x="312.0" y="455" font-size="12.5" fill="#e3e6ee" font-weight="600" text-anchor="middle">Checkpoints,</text>
+<text x="312.0" y="471" font-size="12.5" fill="#e3e6ee" font-weight="600" text-anchor="middle">undo</text>
+<rect x="370" y="436" width="100" height="44" rx="7" fill="#1f2330" stroke="#2b3040" stroke-width="1.2"/>
+<text x="420.0" y="455" font-size="12.5" fill="#e3e6ee" font-weight="600" text-anchor="middle">Optional</text>
+<text x="420.0" y="471" font-size="12.5" fill="#e3e6ee" font-weight="600" text-anchor="middle">sandbox</text>
+<rect x="478" y="436" width="106" height="44" rx="7" fill="#1f2330" stroke="#2b3040" stroke-width="1.2"/>
+<text x="531.0" y="455" font-size="12.5" fill="#e3e6ee" font-weight="600" text-anchor="middle">Hooks</text>
+<text x="531.0" y="471" font-size="12.5" fill="#e3e6ee" font-weight="600" text-anchor="middle">(JSON)</text>
+<path d="M315 496 L315 530" fill="none" stroke="#959bab" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-muted)"/>
+<text x="327" y="518" font-size="12.5" fill="#959bab" font-weight="400" text-anchor="start">only if allowed</text>
+<rect x="30" y="530" width="570" height="126" rx="14" fill="none" stroke="#7ee7c7" stroke-width="1.4" stroke-dasharray="5 5"/>
+<text x="46" y="554" font-size="11.5" fill="#7ee7c7" font-weight="700" text-anchor="start" letter-spacing="1.4">TOOLS</text>
+<rect x="46" y="566" width="128" height="30" rx="7" fill="#1f2330" stroke="#2b3040" stroke-width="1.2"/><text x="110.0" y="585.5" font-size="13" fill="#e3e6ee" font-weight="500" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace">read_file</text>
+<rect x="184" y="566" width="128" height="30" rx="7" fill="#1f2330" stroke="#2b3040" stroke-width="1.2"/><text x="248.0" y="585.5" font-size="13" fill="#e3e6ee" font-weight="500" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace">list_files</text>
+<rect x="322" y="566" width="128" height="30" rx="7" fill="#1f2330" stroke="#2b3040" stroke-width="1.2"/><text x="386.0" y="585.5" font-size="13" fill="#e3e6ee" font-weight="500" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace">grep</text>
+<rect x="460" y="566" width="128" height="30" rx="7" fill="#1f2330" stroke="#2b3040" stroke-width="1.2"/><text x="524.0" y="585.5" font-size="13" fill="#e3e6ee" font-weight="500" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace">repo_map</text>
+<rect x="46" y="610" width="128" height="30" rx="7" fill="#1f2330" stroke="#2b3040" stroke-width="1.2"/><text x="110.0" y="629.5" font-size="13" fill="#e3e6ee" font-weight="500" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace">write_file</text>
+<rect x="184" y="610" width="128" height="30" rx="7" fill="#1f2330" stroke="#2b3040" stroke-width="1.2"/><text x="248.0" y="629.5" font-size="13" fill="#e3e6ee" font-weight="500" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace">edit_file</text>
+<rect x="322" y="610" width="128" height="30" rx="7" fill="#1f2330" stroke="#2b3040" stroke-width="1.2"/><text x="386.0" y="629.5" font-size="13" fill="#e3e6ee" font-weight="500" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace">bash</text>
+<rect x="460" y="610" width="128" height="30" rx="7" fill="#1f2330" stroke="#2b3040" stroke-width="1.2"/><text x="524.0" y="629.5" font-size="13" fill="#e3e6ee" font-weight="500" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace">use_skill</text>
+<rect x="710" y="530" width="220" height="126" rx="14" fill="none" stroke="#2b3040" stroke-width="1.2"/>
+<text x="730" y="554" font-size="11.5" fill="#959bab" font-weight="700" text-anchor="start" letter-spacing="1.4">OUTSIDE THE PROCESS</text>
+<rect x="724" y="566" width="192" height="40" rx="10" fill="#181b24" stroke="#2b3040" stroke-width="1.2"/>
+<text x="820.0" y="583.0" font-size="14" fill="#e3e6ee" font-weight="600" text-anchor="middle">MCP servers</text>
+<text x="820.0" y="602.0" font-size="12.5" fill="#959bab" font-weight="400" text-anchor="middle">stdio</text>
+<rect x="724" y="612" width="192" height="36" rx="10" fill="#181b24" stroke="#2b3040" stroke-width="1.2"/>
+<text x="820.0" y="635.0" font-size="13.5" fill="#e3e6ee" font-weight="600" text-anchor="middle">Your shell and files</text>
+<path d="M600 586 L706 586" fill="none" stroke="#7ee7c7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-green)"/>
+<path d="M600 630 L706 630" fill="none" stroke="#7ee7c7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-green)"/>
+</svg>

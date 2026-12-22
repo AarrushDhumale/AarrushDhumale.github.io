@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 290" width="960" height="290" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+<defs><marker id="a-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#8ab4f8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="a-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#7ee7c7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="a-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#e6b673" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="a-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#d2a8ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="a-coral" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#f28b82" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="a-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#959bab" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<text x="30" y="30" font-size="11.5" fill="#959bab" font-weight="700" text-anchor="start" letter-spacing="1.4">LOCAL FIRST, REMOTE WHEN NEEDED</text>
+<text x="30" y="52" font-size="14" fill="#959bab" font-weight="400" text-anchor="start">Each dot is one of the 20 steps in the offline benchmark.</text>
+<circle cx="50" cy="96" r="9" fill="#8ab4f8"/>
+<circle cx="74" cy="96" r="9" fill="#8ab4f8"/>
+<circle cx="98" cy="96" r="9" fill="#8ab4f8"/>
+<circle cx="122" cy="96" r="9" fill="#8ab4f8"/>
+<circle cx="146" cy="96" r="9" fill="#8ab4f8"/>
+<circle cx="170" cy="96" r="9" fill="#8ab4f8"/>
+<circle cx="194" cy="96" r="9" fill="#8ab4f8"/>
+<circle cx="218" cy="96" r="9" fill="#8ab4f8"/>
+<circle cx="242" cy="96" r="9" fill="#8ab4f8"/>
+<circle cx="266" cy="96" r="9" fill="#8ab4f8"/>
+<circle cx="290" cy="96" r="9" fill="#8ab4f8"/>
+<circle cx="314" cy="96" r="9" fill="#8ab4f8"/>
+<circle cx="338" cy="96" r="9" fill="#8ab4f8"/>
+<circle cx="362" cy="96" r="9" fill="#8ab4f8"/>
+<circle cx="386" cy="96" r="9" fill="#8ab4f8"/>
+<circle cx="410" cy="96" r="9" fill="#8ab4f8"/>
+<circle cx="434" cy="96" r="9" fill="#8ab4f8"/>
+<circle cx="458" cy="96" r="9" fill="#e6b673"/>
+<circle cx="482" cy="96" r="9" fill="#e6b673"/>
+<circle cx="506" cy="96" r="9" fill="#e6b673"/>
+<rect x="40" y="150" width="420" height="88" rx="10" fill="#181b24" stroke="#8ab4f8" stroke-width="1.6"/>
+<text x="250.0" y="191.0" font-size="15" fill="#e3e6ee" font-weight="600" text-anchor="middle">Local model</text>
+<text x="250.0" y="210.0" font-size="12.5" fill="#959bab" font-weight="400" text-anchor="middle">17 steps, no request cost</text>
+<rect x="540" y="150" width="380" height="88" rx="10" fill="#181b24" stroke="#e6b673" stroke-width="1.6"/>
+<text x="730.0" y="191.0" font-size="15" fill="#e3e6ee" font-weight="600" text-anchor="middle">Remote model</text>
+<text x="730.0" y="210.0" font-size="12.5" fill="#959bab" font-weight="400" text-anchor="middle">3 steps, plus any step the local model fails</text>
+<path d="M460 194 L536 194" fill="none" stroke="#e6b673" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-amber)" stroke-dasharray="6 5"/>
+<text x="498" y="184" font-size="12.5" fill="#e6b673" font-weight="700" text-anchor="middle">step fails</text>
+<path d="M242 110 L242 146" fill="none" stroke="#8ab4f8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-blue)"/>
+<path d="M506 110 L506 128 L730 128 L730 146" fill="none" stroke="#e6b673" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-amber)"/>
+<text x="30" y="270" font-size="13" fill="#959bab" font-weight="400" text-anchor="start">Fixed benchmark data, not real models: $0.20 if every step went remote, $0.03 with routing.</text>
+</svg>

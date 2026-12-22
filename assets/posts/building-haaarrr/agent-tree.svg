@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+<defs><marker id="a-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#8ab4f8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="a-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#7ee7c7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="a-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#e6b673" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="a-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#d2a8ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="a-coral" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#f28b82" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="a-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#959bab" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<text x="30" y="30" font-size="11.5" fill="#959bab" font-weight="700" text-anchor="start" letter-spacing="1.4">ACTIVITY VIEW: WHO IS DOING WHAT</text>
+<text x="30" y="52" font-size="14" fill="#959bab" font-weight="400" text-anchor="start">Every agent shows its own task, status and cost. Click a card to read the full prompt.</text>
+<rect x="330" y="76" width="300" height="96" rx="12" fill="#181b24" stroke="#8ab4f8" stroke-width="1.6"/>
+<text x="346" y="104" font-size="15" fill="#e3e6ee" font-weight="700" text-anchor="start">main agent</text>
+<text x="346" y="128" font-size="12.5" fill="#959bab" font-weight="400" text-anchor="start">task: make the truncation test pass</text>
+<rect x="346" y="140" width="64.4" height="22" rx="11" fill="#1f2330" stroke="#8ab4f8" stroke-width="1.2"/><text x="378.2" y="155" font-size="12" fill="#8ab4f8" font-weight="700" text-anchor="middle">running</text>
+<text x="614" y="156" font-size="12.5" fill="#959bab" font-weight="400" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace">$0.04</text>
+<rect x="40" y="250" width="280" height="96" rx="12" fill="#181b24" stroke="#7ee7c7" stroke-width="1.6"/>
+<text x="56" y="278" font-size="15" fill="#e3e6ee" font-weight="700" text-anchor="start">subagent A</text>
+<text x="56" y="302" font-size="12.5" fill="#959bab" font-weight="400" text-anchor="start">task: find the failing test</text>
+<rect x="56" y="314" width="42.8" height="22" rx="11" fill="#1f2330" stroke="#7ee7c7" stroke-width="1.2"/><text x="77.4" y="329" font-size="12" fill="#7ee7c7" font-weight="700" text-anchor="middle">done</text>
+<text x="304" y="330" font-size="12.5" fill="#959bab" font-weight="400" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace">$0.01</text>
+<rect x="340" y="250" width="280" height="96" rx="12" fill="#181b24" stroke="#f28b82" stroke-width="1.6"/>
+<text x="356" y="278" font-size="15" fill="#e3e6ee" font-weight="700" text-anchor="start">subagent B</text>
+<text x="356" y="302" font-size="12.5" fill="#959bab" font-weight="400" text-anchor="start">task: read the config loader</text>
+<rect x="356" y="314" width="57.2" height="22" rx="11" fill="#1f2330" stroke="#f28b82" stroke-width="1.2"/><text x="384.6" y="329" font-size="12" fill="#f28b82" font-weight="700" text-anchor="middle">failed</text>
+<text x="604" y="330" font-size="12.5" fill="#959bab" font-weight="400" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace">$0.01</text>
+<rect x="640" y="250" width="280" height="96" rx="12" fill="#181b24" stroke="#8ab4f8" stroke-width="1.6"/>
+<text x="656" y="278" font-size="15" fill="#e3e6ee" font-weight="700" text-anchor="start">subagent C</text>
+<text x="656" y="302" font-size="12.5" fill="#959bab" font-weight="400" text-anchor="start">task: list files that use truncate</text>
+<rect x="656" y="314" width="64.4" height="22" rx="11" fill="#1f2330" stroke="#8ab4f8" stroke-width="1.2"/><text x="688.2" y="329" font-size="12" fill="#8ab4f8" font-weight="700" text-anchor="middle">running</text>
+<text x="904" y="330" font-size="12.5" fill="#959bab" font-weight="400" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace">$0.00</text>
+<path d="M480 172 L480 205 L180 205 L180 248" fill="none" stroke="#959bab" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-muted)"/>
+<path d="M480 172 L480 205 L480 205 L480 248" fill="none" stroke="#959bab" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-muted)"/>
+<path d="M480 172 L480 205 L780 205 L780 248" fill="none" stroke="#959bab" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-muted)"/>
+<rect x="340" y="358" width="280" height="60" rx="10" fill="#1f2330" stroke="#f28b82" stroke-width="1.4"/>
+<text x="356" y="382" font-size="11.5" fill="#f28b82" font-weight="700" text-anchor="start" letter-spacing="1">why it failed</text>
+<text x="356" y="403" font-size="13" fill="#e3e6ee" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace">config.py: file not found</text>
+<path d="M480 346 L480 356" fill="none" stroke="#f28b82" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-coral)"/>
+</svg>
