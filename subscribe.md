@@ -2,8 +2,12 @@
 title: Subscribe
 permalink: /subscribe/
 ---
-New posts go out through an RSS feed. Add this address to any feed reader (Feedly, NetNewsWire, Inoreader, Thunderbird):
+I'm open to contributions and always glad to talk with developers working on related problems. Email me at [aarrush.dhumale@gmail.com](mailto:aarrush.dhumale@gmail.com).
 
-<p><a href="{{ '/feed.xml' | absolute_url }}">{{ '/feed.xml' | absolute_url }}</a></p>
+{% if site.followit_action != "" %}
+If you'd like to keep up with new posts, subscribe below.
+{% else %}
+If you'd like to keep up with new posts, add the [RSS feed]({{ '/feed.xml' | relative_url }}) to your reader.
+{% endif %}
 
-{% include subscribe-form.html id="page" %}
+{% if site.followit_action != "" %}{% include subscribe-form.html id="page" %}{% endif %}
