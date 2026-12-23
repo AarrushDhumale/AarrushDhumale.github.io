@@ -76,6 +76,7 @@ mark { background: var(--accent); color: var(--bg); padding: 0 4px; border-radiu
 .muted, .tagline { color: var(--muted); }
 .tagline { margin: 0; font-size: 1.15rem; }
 .home-title { font-size: 2.4rem; margin-top: 40px; }
+.home-intro { margin: 14px 0 0; font-size: 1.05rem; }
 img { max-width: 100%; height: auto; }
 
 /* ---------- post list ---------- */

@@ -2,20 +2,26 @@
 # Fields: title, dates, tags, summary (optional, 1-3 sentences), links (optional: post, repo)
 # Leave summary empty until the write-up exists; the page shows "Write-up coming soon."
 
+- title: haaarrr
+  dates: Dec 2026 – present
+  tags: [coding agents, LLMs, Python]
+  summary: A small coding agent for the terminal, written in Python without an agent framework. It reads, searches and edits files, runs shell commands, and supports permission levels, undo and git checkpoints, MCP servers, subagents, workflows, model routing and both plain and full-screen interfaces.
+  links: { repo: "https://github.com/AarrushDhumale/haaarrrness" }
+
 - title: RL-Based GPU Kernel Co-Scheduler
   dates: Jul 2026 – present
   tags: [reinforcement learning, CUDA, GPU scheduling]
-  summary: ""
-  links: {}
-
-- title: Efficient Attention and Adaptive Diffusion Sampling for Transformers
-  dates: Apr 2026 – Jun 2026
-  tags: [transformers, attention, diffusion]
-  summary: ""
-  links: {}
+  summary: A system for GPU kernel co-scheduling. It collects power, energy and slowdown data for kernels running alone and together across several NVIDIA GPUs, trains models to predict contention, and uses those predictions to plan and evaluate schedules that group kernels for better energy efficiency.
+  links: { repo: "https://github.com/AarrushDhumale/RL-Based_GPU_Kernel_Scheduling" }
 
 - title: "F1sights: Agentic AI for Conversational F1 Analytics"
   dates: Apr 2026 – present
   tags: [agentic AI, LLMs, data analysis]
-  summary: ""
-  links: {}
+  summary: A web app for exploring Formula 1 race data across seasons. Interactive charts cover driver positions, circuit characteristics and season statistics, while a LangChain/LangGraph Race Engineer agent routes natural-language questions to specialised tools for strategy and data analysis.
+  links: { repo: "https://github.com/AarrushDhumale/F1sights" }
+
+- title: Efficient Attention and Adaptive Diffusion Sampling for Transformers
+  dates: Apr 2026 – Jun 2026
+  tags: [transformers, attention, diffusion]
+  summary: SAiDL Summer Assignment 2026. Experiments with efficient transformer and diffusion components, comparing attention variants, positional embeddings and convolution–attention hybrids for language modelling, then building a lightweight difficulty predictor for regionally adaptive diffusion refinement (RACD) that stops early to save compute.
+  links: { repo: "https://github.com/AarrushDhumale/SAiDL-Summer-Assignment--2026" }
