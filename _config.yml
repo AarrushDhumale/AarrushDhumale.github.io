@@ -43,6 +43,7 @@ defaults:
 
 exclude:
   - README.md
+  - EDITING.md
   - Gemfile
   - Gemfile.lock
   - posts-src
