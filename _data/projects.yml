@@ -14,12 +14,6 @@
   summary: A system for GPU kernel co-scheduling. It collects power, energy and slowdown data for kernels running alone and together across several NVIDIA GPUs, trains models to predict contention, and uses those predictions to plan and evaluate schedules that group kernels for better energy efficiency.
   links: { repo: "https://github.com/AarrushDhumale/RL-Based_GPU_Kernel_Scheduling" }
 
-- title: "F1sights: Agentic AI for Conversational F1 Analytics"
-  dates: Apr 2026 – present
-  tags: [agentic AI, LLMs, data analysis]
-  summary: A web app for exploring Formula 1 race data across seasons. Interactive charts cover driver positions, circuit characteristics and season statistics, while a LangChain/LangGraph Race Engineer agent routes natural-language questions to specialised tools for strategy and data analysis.
-  links: { repo: "https://github.com/AarrushDhumale/F1sights" }
-
 - title: Efficient Attention and Adaptive Diffusion Sampling for Transformers
   dates: Apr 2026 – Jun 2026
   tags: [transformers, attention, diffusion]
