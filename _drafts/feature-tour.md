@@ -27,6 +27,12 @@ Draw in [Excalidraw](https://excalidraw.com), turn on dark mode in the export di
 
 ---
 
+## Margin notes
+
+A side comment sits in the margin on wide screens.{% include note.html id="demo" text="Like this one. On a phone, tap the number to open it." %} Keep each one short, and use a different `id` for every note on the page.
+
+---
+
 ## Callouts
 
 > A plain blockquote, for quoting a paper or a person.

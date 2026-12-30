@@ -58,6 +58,92 @@
     document.body.appendChild(box);
   });
 
+  // ---------- contents list, heading links, figure and note numbers ----------
+  // numbered here because CSS counters skip the hidden slides in slide mode
+  article.querySelectorAll("figcaption").forEach((c, i) => (c.dataset.n = i + 1));
+  article.querySelectorAll(".note-ref").forEach((n, i) => {
+    n.dataset.n = i + 1;
+    if (n.nextElementSibling) n.nextElementSibling.dataset.n = i + 1;
+  });
+
+  // lazy images have no reserved height, so load them all once the page is up or section links land short
+  const loadImages = () => article.querySelectorAll('img[loading="lazy"]').forEach((i) => (i.loading = "eager"));
+  if (document.readyState === "complete") loadImages();
+  else window.addEventListener("load", loadImages);
+
+  const headings = [...article.querySelectorAll("h2[id], h3[id]")];
+  const rail = document.querySelector(".toc");
+  const menu = document.querySelector(".toc-menu");
+  const links = new Map(); // heading -> its contents links
+  if (rail && menu && headings.filter((h) => h.tagName === "H2").length >= 3) {
+    const sections = new Map(); // heading -> the section items (one per list) it belongs to
+    for (const box of [rail, menu]) {
+      const list = document.createElement("ol");
+      let section, sub;
+      for (const h of headings) {
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.href = "#" + h.id;
+        a.textContent = h.textContent;
+        li.appendChild(a);
+        if (h.tagName === "H3" && section) {
+          if (!sub) section.appendChild((sub = document.createElement("ol")));
+          sub.appendChild(li);
+        } else {
+          list.appendChild((section = li));
+          sub = null;
+        }
+        links.set(h, [...(links.get(h) || []), a]);
+        sections.set(h, [...(sections.get(h) || []), section]);
+      }
+      box.appendChild(list);
+      box.hidden = false;
+    }
+    menu.addEventListener("click", (e) => { if (e.target.closest("a")) menu.open = false; });
+
+    // how far through the post the reader is, and a way back up
+    const percent = document.createElement("span");
+    rail.querySelector(".toc-title").appendChild(percent);
+    const top = document.createElement("a");
+    top.className = "toc-top";
+    top.href = "#main";
+    top.textContent = "↑ Back to top";
+    rail.appendChild(top);
+    const progress = () => {
+      const { top: y, height } = article.getBoundingClientRect();
+      const done = Math.min(1, Math.max(0, -y / Math.max(1, height - innerHeight)));
+      rail.style.setProperty("--done", done);
+      percent.textContent = Math.round(done * 100) + "%";
+    };
+    addEventListener("scroll", progress, { passive: true });
+    addEventListener("resize", progress);
+    new ResizeObserver(progress).observe(article);
+
+    // a heading "intersects" while it is above the line 30% down the screen; the last such one is current
+    const above = new Set();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) above[e.isIntersecting ? "add" : "delete"](e.target);
+        const current = headings.filter((h) => above.has(h)).pop();
+        for (const [h, as] of links)
+          for (const a of as) h === current ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
+        const open = sections.get(current) || [];
+        for (const li of new Set([...sections.values()].flat())) li.classList.toggle("open", open.includes(li));
+      },
+      { rootMargin: "1000000px 0px -70% 0px" }
+    );
+    headings.forEach((h) => observer.observe(h));
+  }
+
+  for (const h of headings) {
+    const a = document.createElement("a");
+    a.className = "anchor";
+    a.href = "#" + h.id;
+    a.textContent = "#";
+    a.setAttribute("aria-label", "Link to this section");
+    h.appendChild(a);
+  }
+
   // ---------- 4. slide mode ----------
   if (!article.hasAttribute("data-slides")) return;
 
@@ -132,6 +218,8 @@
   document.addEventListener("keydown", (e) => {
     if (!document.body.classList.contains("slides-on")) return;
     if (document.querySelector(".lightbox, .share-backdrop")) return;
+    // leave Enter and space to whatever control has focus
+    if ((e.key === " " || e.key === "Enter") && e.target.closest("button, a, input, summary")) return;
     if (["ArrowRight", "PageDown", " ", "Enter"].includes(e.key)) { e.preventDefault(); go(idx + 1); }
     else if (["ArrowLeft", "PageUp", "Backspace"].includes(e.key)) { e.preventDefault(); go(idx - 1); }
     else if (e.key === "Home") go(0);

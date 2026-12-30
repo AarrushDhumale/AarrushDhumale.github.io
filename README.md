@@ -35,6 +35,8 @@ bundle exec jekyll serve --drafts --livereload
    mermaid: true   # only if it has ```mermaid flowcharts
    charts: true    # only if it has interactive charts
    slides: false   # only to hide "View as slides"
+   cover: /assets/covers/my-post.svg   # optional art for the card and post header (16:9)
+   accent: green   # optional colour: blue, green, amber, purple, coral
    ---
    ```
 
@@ -50,6 +52,10 @@ bundle exec jekyll serve --drafts --livereload
 
    - `size`: `wide`, `medium`, `small`, or leave it out for text width.
    - Screenshots: add `width="600"` for a fixed width.
+
+   **Margin notes**: inline in a paragraph, `{% raw %}{% include note.html id="cost" text="A side comment." %}{% endraw %}`. Each note on a page needs its own `id`. They sit in the margin on wide screens and open on tap elsewhere.
+
+   **Step-through figures**: add the diagram and its steps to `_data/steppers.yml`, then `{% raw %}{% include stepper.html id="agent-loop" %}{% endraw %}`.
 
 4. **Callouts**: write a blockquote, then put the class on the next line:
 
@@ -70,7 +76,12 @@ bundle exec jekyll serve --drafts --livereload
 
 ## Projects page
 
-Edit `_data/projects.yml`. When a write-up exists, fill in `summary` and set `links.post: /short-slug/`.
+Edit `_data/projects.yml`. When a write-up exists, fill in `summary` and set `links.post: /short-slug/`. Each entry can also have `image` and `image_alt`, an `accent` colour and a one-line `result`.
+
+
+## Cover art
+
+`python3 posts-src/covers/covers.py` rewrites `assets/covers/`. Add a function there for a new cover.
 
 ## Settings
 
@@ -85,7 +96,10 @@ Edit `_data/projects.yml`. When a write-up exists, fill in `summary` and set `li
 | `_layouts/` | page templates: home, post, page |
 | `_includes/` | figure, slides button, subscribe form, math/mermaid/chart loaders |
 | `assets/css/site.css` | all styling; colors are CSS variables at the top |
-| `assets/js/post.js` | slide mode, figure zoom, table wrappers |
+| `assets/js/post.js` | slide mode, contents list, figure and note numbers, figure zoom, table wrappers |
+| `assets/js/stepper.js` | step-through figures |
 | `assets/js/share.js` | "share this passage" |
 | `assets/posts/<slug>/` | images for each post |
+| `assets/covers/` | cover art for posts and projects |
+| `_data/` | projects list and step-through figure steps |
 | `posts-src/` | editable diagram sources (not published) |

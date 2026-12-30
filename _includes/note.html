@@ -1,0 +1,5 @@
+{%- comment -%}
+A margin note, inline in a paragraph: {% include note.html id="cost" text="Markdown is allowed." %}
+Give each note on a page its own id.
+{%- endcomment -%}
+<input type="checkbox" class="note-toggle" id="note-{{ include.id }}" aria-label="Margin note"><label class="note-ref" for="note-{{ include.id }}"></label><span class="note-body"><span class="note-paren"> (</span>{{ include.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}<span class="note-paren">)</span></span>

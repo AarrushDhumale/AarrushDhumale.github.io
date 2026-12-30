@@ -1,6 +1,8 @@
 ---
 title: "haaarrr: a coding agent I designed to see what the others hide"
 tags: [agents, python, tooling]
+cover: /assets/covers/haaarrr.svg
+accent: blue
 description: Why I designed a terminal coding agent with no agent framework, what I learned from studying other harnesses, and how the pieces fit together.
 ---
 
@@ -77,7 +79,7 @@ I did not start by writing code. I first researched what makes a harness a usefu
 
 Some of the interface ideas, such as the file tree and the separate workflow space, came from using Claude Code and OpenCode myself.
 
-{% include figure.html src="stages.svg" size="wide" caption="The eleven stages, in four groups. Left to right is the build order. Extensions came after the eleventh stage." %}
+{% include figure.html src="stages.svg" caption="The eleven stages, in four groups. Left to right is the build order. Extensions came after the eleventh stage." %}
 
 The order is deliberate. Permissions come right after the first tools, because an agent that can run shell commands needs them before it needs anything clever. Subagents come after workflows, because you cannot tell whether delegation helps until single-agent behaviour is solid.
 
@@ -87,11 +89,11 @@ The order is deliberate. Permissions come right after the first tools, because a
 
 At the centre is a loop. The model asks for a tool, the harness runs it, the result goes back to the model, and this repeats until the model answers without asking for a tool.
 
-{% include figure.html src="agent-loop.svg" size="wide" caption="One turn. Steps 1 and 2 are the model call, 3 to 5 are the tool call, and 6 feeds the result back." %}
+{% include stepper.html id="agent-loop" %}
 
 Around that loop sit four things: the interfaces that drive it, the providers it talks to, the guardrails every tool call passes through, and the tools themselves.
 
-{% include figure.html src="architecture.svg" size="wide" caption="The main parts. Everything below the agent core only runs when the loop asks for it, and no tool runs before the guardrails have seen it." %}
+{% include figure.html src="architecture.svg" caption="The main parts. Everything below the agent core only runs when the loop asks for it, and no tool runs before the guardrails have seen it." %}
 
 A few decisions shaped everything else. The full list with trade-offs is in the repo's `DESIGN.md`.
 
@@ -106,9 +108,9 @@ A few decisions shaped everything else. The full list with trade-offs is in the 
 
 Every tool call passes through a permission check before it runs.
 
-{% include figure.html src="permissions.svg" size="wide" caption="The decision order from `permissions.py`. A deny always beats an allow, so one broad allow rule can never punch a hole in a restriction." %}
+{% include figure.html src="permissions.svg" caption="The decision order from `permissions.py`. A deny always beats an allow, so one broad allow rule can never punch a hole in a restriction." %}
 
-{% include figure.html src="permission.png" size="wide" caption="An approval request before the agent edits a file. You can allow once, always allow that action, or deny it." %}
+{% include figure.html src="permission.png" caption="An approval request before the agent edits a file. You can allow once, always allow that action, or deny it." %}
 
 The classifier behind `auto-safe` is the part I trust least, and `SECURITY.md` says so. It reads shell commands as text, and text is easy to get wrong.
 
@@ -131,15 +133,15 @@ This is the part that answers my opening complaints.
 
 Select Activity to see the tree behind that answer. It draws the main agent and every subagent it spawned, each with its stored task prompt, status and cost.
 
-{% include figure.html src="activity.png" size="wide" caption="The Activity view for the two subagents above. Each card shows the agent's role, status, task and cost." %}
+{% include figure.html src="activity.png" caption="The Activity view for the two subagents above. Each card shows the agent's role, status, task and cost." %}
 
 **Files are a tree too.** The Files panel shows the project structure and marks files the agent has read, written or edited, with a tabbed viewer, quick open and an outline.
 
-{% include figure.html src="viewer.png" size="wide" caption="The file viewer with syntax colouring, folding and a jump-to-symbol list." %}
+{% include figure.html src="viewer.png" caption="The file viewer with syntax colouring, folding and a jump-to-symbol list." %}
 
 **Usage is visible.** Select Usage to see tokens, cache, cost, budget and how full the context is.
 
-{% include figure.html src="usage.png" size="wide" caption="The Usage window at the start of a session." %}
+{% include figure.html src="usage.png" width="390" caption="The Usage window at the start of a session." %}
 
 ---
 

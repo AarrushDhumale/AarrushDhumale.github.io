@@ -5,11 +5,11 @@
   (function () {
     var css = getComputedStyle(document.documentElement);
     var v = function (n) { return css.getPropertyValue(n).trim(); };
-    var palette = [v("--accent"), "#f2c14e", "#7ee787", "#ff8f70", "#c4a7f5"];
+    var palette = [v("--accent"), "#4cb782", "#f2c94c", "#eb5757", "#b59aff"];
     Chart.defaults.color = v("--muted");
     Chart.defaults.borderColor = v("--border");
-    Chart.defaults.font.family = "Crimson Pro, Georgia, serif";
-    Chart.defaults.font.size = 15;
+    Chart.defaults.font.family = "Inter, system-ui, sans-serif";
+    Chart.defaults.font.size = 13;
     Chart.defaults.maintainAspectRatio = false;
     document.querySelectorAll("canvas[data-chart]").forEach(function (c) {
       var cfg = JSON.parse(c.dataset.chart);

@@ -1,0 +1,14 @@
+# Step-through figures, used with {% include stepper.html id="..." %}
+# width/height: the diagram's viewBox. box: [x, y, width, height] of the area to light up.
+agent-loop:
+  src: agent-loop.svg
+  width: 672
+  height: 336
+  caption: One turn. Steps 1 and 2 are the model call, 3 to 5 are the tool call, and 6 feeds the result back.
+  steps:
+    - { box: [120, 58, 172, 100], text: "Build the request from the history and the tool list, shortened." }
+    - { box: [310, 58, 172, 100], text: "The model replies with streamed text and tool requests." }
+    - { box: [506, 62, 156, 106], text: "Was a tool requested? If not, that reply is the final answer and the loop ends." }
+    - { box: [500, 208, 164, 82], text: "The permission check allows the call or asks you. A denial goes back to the model as a result." }
+    - { box: [278, 198, 190, 100], text: "Run the tools, with read-only ones in parallel." }
+    - { box: [78, 198, 180, 100], text: "Append the results as one message, in call order, and start the next turn." }

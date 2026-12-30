@@ -16,9 +16,10 @@ Open `http://localhost:4000`. Leave the command running while you edit; the page
 | What you want to change | File |
 |---|---|
 | Line under your name on the home page | `_config.yml` → `description` |
-| Blog intro on the home page | `_layouts/home.html` → `<p class="home-intro">` |
 | About / profile page | `profile.md` |
 | Projects list | `_data/projects.yml` |
+| Cover art on project thumbnails and posts | `posts-src/covers/covers.py`, or set `cover:` in a post |
+| Steps in a step-through figure | `_data/steppers.yml` |
 | A new post | New file in `_posts/YYYY-MM-DD-slug.md` |
 | Draft post | New file in `_drafts/slug.md` (shown with `--drafts`) |
 | Resume | Replace `assets/resume.pdf`, or change `social.resume` in `_config.yml` |
@@ -27,8 +28,8 @@ Open `http://localhost:4000`. Leave the command running while you edit; the page
 
 Notes while editing:
 
-- **Projects:** edit the matching entry in `_data/projects.yml`. Keep the same indentation. Wrap text containing `:` in quotes. `summary` is plain text (no Markdown). Put GitHub URLs in `links.repo` and write-up URLs in `links.post`.
-- **Profile/home layout text:** Markdown links look like `[projects]({{ '/projects/' | relative_url }})` in `.md` files. Inside `_layouts/home.html`, use normal HTML: `<a href="{{ '/projects/' | relative_url }}">projects</a>`.
+- **Projects:** edit the matching entry in `_data/projects.yml`. Keep the same indentation. Wrap text containing `:` in quotes. `summary` and `result` are plain text (no Markdown). Put GitHub URLs in `links.repo` and write-up URLs in `links.post`.
+- **Profile/home layout text:** Markdown links look like `[projects]({{ '/projects/' | relative_url }})` in `.md` files. Inside a layout such as `_layouts/home.html`, use normal HTML: `<a href="{{ '/projects/' | relative_url }}">projects</a>`.
 - **Posts:** check `README.md` for post front matter, diagrams, callouts and charts.
 
 ## 3. Check and publish

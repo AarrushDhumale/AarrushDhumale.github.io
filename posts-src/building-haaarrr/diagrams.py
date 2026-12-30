@@ -6,27 +6,35 @@ Writes to assets/posts/building-haaarrr/. Transparent background, site palette.
 """
 from __future__ import annotations
 
+from base64 import b64encode
 from html import escape
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parents[2] / "assets" / "posts" / "building-haaarrr"
 
 # site palette
-FG = "#e3e6ee"
-MUTED = "#959bab"
-SURFACE = "#181b24"
-SURFACE2 = "#1f2330"
-BORDER = "#2b3040"
-BLUE = "#8ab4f8"
-GREEN = "#7ee7c7"
-AMBER = "#e6b673"
-PURPLE = "#d2a8ff"
-CORAL = "#f28b82"
+FG = "#f7f8f8"
+MUTED = "#8a8f98"
+SURFACE = "#0f1011"
+SURFACE2 = "#17181a"
+BORDER = "#2a2b2f"
+BLUE = "#828fff"
+GREEN = "#4cb782"
+AMBER = "#f2c94c"
+PURPLE = "#b59aff"
+CORAL = "#eb5757"
 
 UI = "Inter, system-ui, -apple-system, 'Segoe UI', sans-serif"
 MONO = "'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace"
 
 COLORS = {"blue": BLUE, "green": GREEN, "amber": AMBER, "purple": PURPLE, "coral": CORAL, "muted": MUTED}
+
+
+def font_face() -> str:
+    """Inter (SIL Open Font License), latin subset, as served by Google Fonts."""
+    data = b64encode((Path(__file__).parent / "inter-latin.woff2").read_bytes()).decode()
+    return ("<style>@font-face{font-family:'Inter';font-weight:300 800;"
+            f"src:url(data:font/woff2;base64,{data}) format('woff2')}}</style>")
 
 
 def svg(w: int, h: int, body: str) -> str:
@@ -38,7 +46,7 @@ def svg(w: int, h: int, body: str) -> str:
     )
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" '
-        f'font-family="{UI}">\n<defs>{markers}</defs>\n{body}\n</svg>\n'
+        f'font-family="{UI}">\n<defs>{font_face()}{markers}</defs>\n{body}\n</svg>\n'
     )
 
 
@@ -94,7 +102,7 @@ def arrow(d, color="muted", dash=None, sw=1.8):
 def badge(x, y, n, color="blue"):
     c = COLORS[color]
     return (f'<circle cx="{x}" cy="{y}" r="11" fill="{c}"/>'
-            + text(x, y + 4.5, str(n), 13, "#101218", 800, "middle"))
+            + text(x, y + 4.5, str(n), 13, "#08090a", 800, "middle"))
 
 
 def tag(x, y, s, color):
@@ -111,254 +119,172 @@ def save(name: str, w: int, h: int, body: str):
     print("wrote", name)
 
 
-# --------------------------------------------------------------------------- architecture
+# The four diagrams used by the post are 672 wide, the width of the text column,
+# so their font sizes are the sizes readers see. One accent; everything else grey.
+def shifted(b):
+    return '<g transform="translate(4 4)">' + "\n".join(b) + "</g>"
+
+
+def group(x, y, w, h, title):
+    return rect(x, y, w, h, fill="none", stroke=BORDER, rx=8) + label(x + 14, y + 22, title)
+
+
+def lines(cx, y, parts, size=13, fill=MUTED, weight=400, anchor="middle", step=17):
+    return "".join(text(cx, y + i * step, p, size, fill, weight, anchor) for i, p in enumerate(parts))
+
+
 def architecture():
-    W, H = 960, 690
-    b = []
-    # interfaces
-    b.append(label(30, 28, "Interfaces"))
-    for i, (t, s) in enumerate([("Full-screen TUI", "Textual"), ("Plain REPL", "ANSI terminal"), ("Headless", "haaarrr -p \"task\"")]):
-        b.append(box(30 + i * 194, 40, 182, 62, t, s))
-    b.append(arrow("M315 102 L315 142"))
-    b.append(text(327, 127, "task in, events out", 12.5, MUTED, 400))
+    b = [label(0, 12, "Interfaces")]
+    for i, (t, s) in enumerate([("Full-screen TUI", "Textual"), ("Plain REPL", "ANSI terminal"), ("Headless", 'haaarrr -p "task"')]):
+        b.append(box(i * 226, 22, 212, 56, t, s, tsize=14))
+    b.append(arrow("M232 78 L232 108"))
+    b.append(text(244, 98, "task in, events out", 13, MUTED, 400))
 
-    # core
-    b.append(rect(30, 142, 570, 214, fill="none", stroke=BLUE, rx=14, sw=1.4, dash="5 5"))
-    b.append(label(46, 166, "Agent core", BLUE))
-    b.append(box(46, 180, 208, 78, "Agent loop", "ask, run tools, repeat", color="blue", fill=SURFACE2, tsize=17))
-    b.append(box(268, 180, 150, 78, "Workflows", "6 patterns"))
-    b.append(box(432, 180, 152, 78, "Subagents", "scoped child agents"))
-    b.append(box(46, 272, 160, 66, "Sessions", "append-only JSONL"))
-    b.append(box(220, 272, 170, 66, "Compaction", "shorten, then summarise"))
-    b.append(box(404, 272, 180, 66, "Router", "local model, then remote"))
+    b.append(group(0, 110, 464, 196, "Agent core"))
+    b.append(box(12, 142, 140, 72, "Agent loop", "ask, run tools,\nrepeat", color="blue", tsize=14))
+    b.append(box(162, 142, 140, 72, "Workflows", "6 patterns", tsize=14))
+    b.append(box(312, 142, 140, 72, "Subagents", "scoped child\nagents", tsize=14))
+    b.append(box(12, 222, 140, 72, "Sessions", "append-only\nJSONL", tsize=14))
+    b.append(box(162, 222, 140, 72, "Compaction", "shorten, then\nsummarise", tsize=14))
+    b.append(box(312, 222, 140, 72, "Router", "local model,\nthen remote", tsize=14))
 
-    # providers
-    b.append(label(730, 166, "Model providers"))
-    b.append(rect(710, 142, 220, 214, fill="none", stroke=BORDER, rx=14))
+    b.append(group(496, 110, 168, 196, "Providers"))
     for i, (t, s) in enumerate([("OpenRouter", "default"), ("Anthropic API", "native adapter"), ("Local model", "Ollama-compatible")]):
-        b.append(box(724, 178 + i * 56, 192, 48, t, s, mono=False, tsize=14))
-    b.append(arrow("M600 232 L706 232", "blue"))
-    b.append(arrow("M706 268 L600 268", "blue"))
-    b.append(text(653, 222, "request", 12, MUTED, 400, "middle"))
-    b.append(text(653, 288, "stream", 12, MUTED, 400, "middle"))
+        b.append(box(506, 142 + i * 52, 148, 46, t, s, tsize=13.5))
+    b.append(arrow("M464 190 L494 190"))
+    b.append(arrow("M494 222 L464 222"))
 
-    # guardrails
-    b.append(arrow("M315 356 L315 396"))
-    b.append(text(327, 381, "every tool call", 12.5, MUTED, 400))
-    b.append(rect(30, 396, 570, 100, fill="none", stroke=AMBER, rx=14, sw=1.4, dash="5 5"))
-    b.append(label(46, 420, "Guardrails", AMBER))
-    names = ["Permission rules", "Shell classifier", "Checkpoints, undo", "Optional sandbox", "Hooks (JSON)"]
-    xs = [46, 154, 262, 370, 478]
-    ws = [100, 100, 100, 100, 106]
-    for n, x, w in zip(names, xs, ws):
-        b.append(rect(x, 436, w, 44, fill=SURFACE2, stroke=BORDER, rx=7))
-        parts = n.split(" ")
-        if len(parts) > 1:
-            b.append(text(x + w / 2, 455, parts[0], 12.5, FG, 600, "middle"))
-            b.append(text(x + w / 2, 471, " ".join(parts[1:]), 12.5, FG, 600, "middle"))
-        else:
-            b.append(text(x + w / 2, 463, n, 12.5, FG, 600, "middle"))
+    b.append(arrow("M232 306 L232 340"))
+    b.append(text(244, 328, "every tool call", 13, MUTED, 400))
+    b.append(group(0, 342, 464, 92, "Guardrails"))
+    for i, parts in enumerate([("Permission", "rules"), ("Shell", "classifier"), ("Checkpoints,", "undo"), ("Optional", "sandbox"), ("Hooks", "(JSON)")]):
+        x = 10 + i * 90
+        b.append(rect(x, 374, 84, 48, fill=SURFACE2, rx=7))
+        b.append(lines(x + 42, 394, parts, 12.5, FG, 500, step=16))
 
-    # tools
-    b.append(arrow("M315 496 L315 530"))
-    b.append(text(327, 518, "only if allowed", 12.5, MUTED, 400))
-    b.append(rect(30, 530, 570, 126, fill="none", stroke=GREEN, rx=14, sw=1.4, dash="5 5"))
-    b.append(label(46, 554, "Tools", GREEN))
-    row1 = ["read_file", "list_files", "grep", "repo_map"]
-    row2 = ["write_file", "edit_file", "bash", "use_skill"]
-    for r, (names, y) in enumerate([(row1, 566), (row2, 610)]):
+    b.append(arrow("M232 434 L232 468"))
+    b.append(text(244, 456, "only if allowed", 13, MUTED, 400))
+    b.append(group(0, 470, 464, 114, "Tools"))
+    for r, names in enumerate([["read_file", "list_files", "grep", "repo_map"], ["write_file", "edit_file", "bash", "use_skill"]]):
         for i, n in enumerate(names):
-            b.append(chip(46 + i * 138, y, 128, n, size=13))
-    # mcp
-    b.append(rect(710, 530, 220, 126, fill="none", stroke=BORDER, rx=14))
-    b.append(label(730, 554, "Outside the process"))
-    b.append(box(724, 566, 192, 40, "MCP servers", "stdio", tsize=14))
-    b.append(box(724, 612, 192, 36, "Your shell and files", None, tsize=13.5))
-    b.append(arrow("M600 586 L706 586", "green"))
-    b.append(arrow("M600 630 L706 630", "green"))
-
-    save("architecture.svg", W, H, "\n".join(b))
+            b.append(chip(12 + i * 111, 502 + r * 38, 107, n, size=13, mono=False))
+    b.append(group(496, 470, 168, 114, "Outside"))
+    b.append(box(506, 500, 148, 34, "MCP servers", None, tsize=13.5))
+    b.append(box(506, 540, 148, 34, "Shell and files", None, tsize=13.5))
+    b.append(arrow("M464 517 L494 517"))
+    b.append(arrow("M464 557 L494 557"))
+    save("architecture.svg", 672, 592, shifted(b))
 
 
-# --------------------------------------------------------------------------- loop
 def loop():
-    W, H = 960, 400
     b = []
-    cy = 150
-    # nodes
-    b.append(box(20, cy - 36, 110, 72, "You", "give a task", color="muted", fill=SURFACE2))
-    b.append(box(170, cy - 44, 170, 88, "Build request", "history + tool list,\nshortened", color="blue"))
-    b.append(box(380, cy - 44, 160, 88, "Model replies", "streamed text and\ntool requests", color="blue"))
-    # diamond
-    dx, dy = 610, cy
-    b.append(f'<path d="M{dx} {dy-48} L{dx+68} {dy} L{dx} {dy+48} L{dx-68} {dy} Z" fill="{SURFACE}" stroke="{AMBER}" stroke-width="1.6"/>')
-    b.append(text(dx, dy - 3, "Tool", 14.5, FG, 600, "middle"))
-    b.append(text(dx, dy + 14, "requested?", 14.5, FG, 600, "middle"))
-    # right side
-    b.append(box(790, cy - 90, 150, 60, "Final answer", None, color="green", fill=SURFACE2))
-    b.append(box(790, cy + 30, 150, 60, "Permission check", None, color="amber"))
-    # run tools below
-    b.append(box(560, 290, 200, 76, "Run tools", "read-only ones in parallel", color="green"))
-    b.append(box(170, 290, 200, 76, "Append results", "one message, call order", color="blue"))
+    b.append(box(0, 82, 92, 60, "You", "give a task", tsize=14))
+    b.append(box(122, 74, 160, 76, "Build request", "history + tool list,\nshortened", color="blue", tsize=14))
+    b.append(box(312, 74, 162, 76, "Model replies", "streamed text and\ntool requests", tsize=14))
+    b.append(f'<path d="M580 64 L654 112 L580 160 L506 112 Z" fill="{SURFACE}" stroke="{BORDER}" stroke-width="1.2"/>')
+    b.append(lines(580, 108, ["Tool", "requested?"], 14, FG, 600))
+    b.append(box(504, 0, 152, 40, "Final answer", None, tsize=14))
+    b.append(box(504, 222, 152, 60, "Permission check", None, tsize=14))
+    b.append(box(280, 214, 180, 76, "Run tools", "read-only ones\nin parallel", tsize=14))
+    b.append(box(80, 214, 170, 76, "Append results", "one message,\ncall order", tsize=14))
 
-    # arrows
-    b.append(arrow(f"M130 {cy} L168 {cy}"))
-    b.append(arrow(f"M340 {cy} L378 {cy}"))
-    b.append(arrow(f"M540 {cy} L{dx-70} {cy}"))
-    b.append(arrow(f"M{dx} {dy-48} L{dx} {cy-60} L788 {cy-60}", "green"))
-    b.append(text(700, cy - 68, "no", 13, GREEN, 700))
-    b.append(arrow(f"M{dx} {dy+48} L{dx} {cy+60} L788 {cy+60}", "amber"))
-    b.append(text(700, cy + 80, "yes", 13, AMBER, 700))
-    # permission -> run tools (down-left)
-    b.append(arrow(f"M865 {cy+90} L865 328 L762 328", "amber"))
-    b.append(text(852, 262, "allowed, or", 12.5, MUTED, 400, "end"))
-    b.append(text(852, 278, "you approve", 12.5, MUTED, 400, "end"))
-    # run -> append
-    b.append(arrow("M558 328 L372 328", "green"))
-    # append -> build request (loop back)
-    b.append(arrow("M270 288 L270 ~", "blue").replace("~", "198"))
-    b.append(text(282, 252, "next turn", 12.5, BLUE, 700))
-    # numbering
-    for n, (x, y) in enumerate([(176, cy - 52), (386, cy - 52), (dx - 4, cy - 62), (796, cy + 22), (566, 282), (176, 282)], 1):
-        pass
-    b.append(badge(184, cy - 56, 1))
-    b.append(badge(394, cy - 56, 2))
-    b.append(badge(dx - 62, cy - 30, 3, "amber"))
-    b.append(badge(800, cy + 24, 4, "amber"))
-    b.append(badge(570, 284, 5, "green"))
-    b.append(badge(178, 284, 6))
-    # denied note
-    b.append(text(790, 362, "denied: the error goes back", 12.5, CORAL, 500))
-    b.append(text(790, 378, "to the model as a result", 12.5, CORAL, 500))
-    # title
-    b.append(label(20, 30, "One turn of the agent loop"))
-    b.append(text(20, 58, "The loop ends when the model answers without asking for a tool.", 14, MUTED, 400))
-    save("agent-loop.svg", W, H, "\n".join(b))
+    b.append(arrow("M92 112 L120 112"))
+    b.append(arrow("M282 112 L310 112"))
+    b.append(arrow("M474 112 L503 112"))
+    b.append(arrow("M580 64 L580 43"))
+    b.append(text(590, 57, "no", 13, FG, 600))
+    b.append(arrow("M580 160 L580 219"))
+    b.append(text(590, 194, "yes", 13, FG, 600))
+    b.append(arrow("M504 252 L463 252"))
+    b.append(arrow("M280 252 L253 252"))
+    b.append(arrow("M180 214 L180 153", "blue"))
+    b.append(text(192, 188, "next turn", 13, BLUE, 600))
+    for n, x, y in [(1, 130, 74), (2, 320, 74), (3, 522, 84), (4, 512, 222), (5, 288, 214), (6, 88, 214)]:
+        b.append(badge(x, y, n))
+    b.append(lines(656, 308, ["denied: the error goes back", "to the model as a result"], 13, CORAL, 400, "end"))
+    save("agent-loop.svg", 672, 336, shifted(b))
 
 
-# --------------------------------------------------------------------------- stages
 def stages():
-    W, H = 1100, 530
-    b = []
-    lanes = [
-        ("A", "A working agent", BLUE, [
-            ("1", "Loop and streaming", "Hand-written SSE parser, tool loop"),
-            ("2", "Tools and permissions", "Read, edit, bash, allow/ask/deny"),
-            ("3", "Providers and caching", "OpenRouter, Anthropic, reasoning"),
-        ]),
-        ("B", "Safe and durable", AMBER, [
-            ("4", "Sessions, compaction", "JSONL history, summaries"),
-            ("5", "Modes and undo", "Permission levels, checkpoints"),
-            ("6", "Explanations", "Plain-English tool narration"),
-        ]),
-        ("C", "Orchestration", GREEN, [
-            ("7", "Model routing", "Local model first, then remote"),
-            ("8", "Workflows", "Six patterns, a selector"),
-            ("9", "Subagents", "Spawn limits, scoped tools"),
-        ]),
-        ("D", "Efficiency and reach", PURPLE, [
-            ("10", "Efficiency", "Parallel reads, trimming, budget"),
-            ("11", "Skills and extraction", "SKILL.md files, JSON schema"),
-        ]),
+    groups = [
+        ("A working agent", [("1", "Loop and streaming", "Hand-written SSE\nparser, tool loop"),
+                             ("2", "Tools and permissions", "Read, edit, bash,\nallow/ask/deny"),
+                             ("3", "Providers and caching", "OpenRouter,\nAnthropic, reasoning")]),
+        ("Safe and durable", [("4", "Sessions, compaction", "JSONL history,\nsummaries"),
+                              ("5", "Modes and undo", "Permission levels,\ncheckpoints"),
+                              ("6", "Explanations", "Plain-English\ntool narration")]),
+        ("Orchestration", [("7", "Model routing", "Local model first,\nthen remote"),
+                           ("8", "Workflows", "Six patterns,\na selector"),
+                           ("9", "Subagents", "Spawn limits,\nscoped tools")]),
+        ("Efficiency and reach", [("10", "Efficiency", "Parallel reads,\ntrimming, budget"),
+                                  ("11", "Skills and extraction", "SKILL.md files,\nJSON schema")]),
     ]
-    colw, gap = 245, 26
-    for i, (key, title, color, cards) in enumerate(lanes):
-        x = 30 + i * (colw + gap)
-        b.append(rect(x, 70, colw, 330, fill="none", stroke=color, rx=14, sw=1.4, dash="5 5"))
-        b.append(text(x + 16, 98, title, 16, color, 700))
+    b = []
+    for i, (title, cards) in enumerate(groups):
+        y = i * 128
+        b.append(label(0, y + 12, title))
         for j, (n, t, s) in enumerate(cards):
-            y = 116 + j * 98
-            b.append(rect(x + 12, y, colw - 24, 84, fill=SURFACE, stroke=BORDER, rx=10))
-            b.append(f'<circle cx="{x+36}" cy="{y+24}" r="13" fill="{color}"/>')
-            b.append(text(x + 36, y + 29, n, 12.5 if len(n) > 1 else 14, "#101218", 800, "middle"))
-            b.append(text(x + 58, y + 29, t, 14.5, FG, 600))
-            b.append(text(x + 24, y + 56, s, 12.5, MUTED, 400))
-        if i < 3:
-            ax = x + colw + 3
-            b.append(arrow(f"M{ax} 90 L{ax + gap - 6} 90", "muted"))
-    b.append(label(30, 36, "The build order"))
-    b.append(text(30, 56, "Each stage had to pass its tests before the next one began.", 14, MUTED, 400))
-    # extensions strip
-    b.append(arrow("M550 400 L550 424", "muted"))
-    b.append(rect(30, 424, 1040, 86, fill=SURFACE2, stroke=BORDER, rx=12))
-    b.append(label(48, 452, "Then, as extensions"))
-    xs = 48
+            x = j * 226
+            b.append(rect(x, y + 22, 212, 88, rx=8))
+            b.append(text(x + 14, y + 46, n, 13, BLUE, 700))
+            b.append(text(x + (34 if len(n) == 1 else 38), y + 46, t, 13.5, FG, 600))
+            b.append(lines(x + 14, y + 70, s.split("\n"), anchor="start"))
+    b.append(group(0, 516, 664, 110, "Then, as extensions"))
+    x, y = 12, 548
     for t in ["Full-screen TUI", "MCP client", "Hooks", "OS sandbox", "Git checkpoints", "Evals", "Repo map", "Attachments"]:
-        w = 20 + len(t) * 7.1
-        b.append(chip(xs, 466, w, t, mono=False, h=26, size=12.5))
-        xs += w + 8
-    save("stages.svg", W, H, "\n".join(b))
+        w = 28 + len(t) * 7
+        if x + w > 652:
+            x, y = 12, y + 36
+        b.append(chip(x, y, w, t, mono=False, h=28, size=13))
+        x += w + 8
+    save("stages.svg", 672, 634, shifted(b))
 
 
-# --------------------------------------------------------------------------- permissions
 def permissions():
-    W, H = 960, 470
-    b = []
-    b.append(label(30, 30, "How a tool call is decided"))
-    b.append(text(30, 52, "Checks run top to bottom. The first one that matches ends the walk.", 14, MUTED, 400))
-    # call
-    b.append(box(30, 190, 130, 70, "Tool call", "e.g. bash: git push", color="blue", fill=SURFACE2))
-    # checks
-    cx = 250
-    checks = [
-        (96, "1", "Policy says deny?", "hard rules; beat even yolo"),
-        (190, "2", "Any rule matches?", "deny, then allow, then ask"),
-        (284, "3", "No rule: read-only tool?", "read, list, grep"),
-    ]
-    for y, n, t, s in checks:
-        b.append(rect(cx, y, 270, 72, fill=SURFACE, stroke=AMBER, rx=10, sw=1.5))
-        b.append(badge(cx + 26, y + 36, n, "amber"))
-        b.append(text(cx + 50, y + 33, t, 15, FG, 600))
-        b.append(text(cx + 50, y + 54, s, 12.5, MUTED, 400))
-    b.append(arrow("M160 225 L248 132"))
-    b.append(arrow("M385 168 L385 188", "muted"))
-    b.append(text(395, 182, "no deny", 12, MUTED, 600))
-    b.append(arrow("M385 262 L385 282", "muted"))
-    b.append(text(395, 276, "no rule", 12, MUTED, 600))
-    # outcomes
-    ox = 700
-    b.append(rect(ox, 96, 230, 72, fill=SURFACE2, stroke=CORAL, rx=10, sw=1.8))
-    b.append(text(ox + 20, 126, "Denied", 17, CORAL, 700))
-    b.append(text(ox + 20, 148, "error returned to the model", 12.5, MUTED, 400))
-    b.append(rect(ox, 190, 230, 72, fill=SURFACE2, stroke=GREEN, rx=10, sw=1.8))
-    b.append(text(ox + 20, 220, "Runs", 17, GREEN, 700))
-    b.append(text(ox + 20, 242, "no prompt", 12.5, MUTED, 400))
-    b.append(rect(ox, 284, 230, 72, fill=SURFACE2, stroke=AMBER, rx=10, sw=1.8))
-    b.append(text(ox + 20, 314, "Asks you", 17, AMBER, 700))
-    b.append(text(ox + 20, 336, "once, always, or deny", 12.5, MUTED, 400))
-    # arrows from checks 1 and 2 to outcomes
-    b.append(arrow(f"M520 120 L{ox-2} 120", "coral"))
-    b.append(text(610, 112, "yes", 12, CORAL, 700, "middle"))
-    b.append(arrow(f"M520 204 L640 204 L640 150 L{ox-2} 150", "coral"))
-    b.append(text(530, 198, "deny", 12, CORAL, 700))
-    b.append(arrow(f"M520 226 L{ox-2} 226", "green"))
-    b.append(text(530, 220, "allow", 12, GREEN, 700))
-    b.append(arrow(f"M520 248 L660 248 L660 318 L{ox-2} 318", "amber"))
-    b.append(text(530, 242, "ask", 12, AMBER, 700))
-    # check 3 has its own two outcomes
-    b.append(arrow("M520 306 L546 306", "green"))
-    b.append(rect(548, 294, 96, 24, fill=SURFACE2, stroke=GREEN, rx=12, sw=1.2))
-    b.append(text(596, 310, "yes: runs", 12, GREEN, 700, "middle"))
-    b.append(arrow("M520 336 L546 336", "amber"))
-    b.append(rect(548, 324, 96, 24, fill=SURFACE2, stroke=AMBER, rx=12, sw=1.2))
-    b.append(text(596, 340, "no: asks you", 12, AMBER, 700, "middle"))
-    # levels
-    b.append(rect(30, 392, 900, 58, fill="none", stroke=BORDER, rx=12))
-    b.append(label(48, 416, "Levels change the default for step 3"))
-    b.append(text(48, 438, "manual", 13, FG, 700, mono=True))
-    b.append(text(112, 438, "asks before anything that is not read-only", 13, MUTED, 400))
-    b.append(text(430, 438, "auto-safe", 13, FG, 700, mono=True))
-    b.append(text(520, 438, "also allows commands rated safe", 13, MUTED, 400))
-    b.append(text(770, 438, "yolo", 13, FG, 700, mono=True))
-    b.append(text(812, 438, "never asks", 13, MUTED, 400))
-    save("permissions.svg", W, H, "\n".join(b))
+    b = [box(35, 0, 200, 50, "Tool call", "e.g. bash: git push", color="blue", tsize=14)]
+    for y, n, t, s in [(82, "1", "Policy says deny?", "hard rules; beat even yolo"),
+                       (180, "2", "Any rule matches?", "deny, then allow, then ask"),
+                       (278, "3", "No rule: read-only tool?", "read, list, grep")]:
+        b.append(rect(0, y, 270, 66, rx=8))
+        b.append(badge(24, y + 33, n))
+        b.append(text(46, y + 29, t, 14, FG, 600))
+        b.append(text(46, y + 49, s, 13, MUTED, 400))
+    for y, t, s, c in [(82, "Denied", "error returned to the model", CORAL), (180, "Runs", "no prompt", GREEN),
+                       (278, "Asks you", "once, always, or deny", AMBER)]:
+        b.append(rect(464, y, 200, 66, rx=8))
+        b.append(text(480, y + 28, t, 15, c, 700))
+        b.append(text(480, y + 50, s, 13, MUTED, 400))
+    b.append(arrow("M135 50 L135 80"))
+    b.append(arrow("M135 148 L135 178"))
+    b.append(text(146, 168, "no deny", 12.5, MUTED, 500))
+    b.append(arrow("M135 246 L135 276"))
+    b.append(text(146, 266, "no rule", 12.5, MUTED, 500))
+    b.append(arrow("M270 104 L462 104", "coral"))
+    b.append(text(366, 97, "yes", 12.5, CORAL, 600, "middle"))
+    b.append(arrow("M270 194 L360 194 L360 132 L462 132", "coral"))
+    b.append(text(282, 188, "deny", 12.5, CORAL, 600))
+    b.append(arrow("M270 213 L462 213", "green"))
+    b.append(text(282, 208, "allow", 12.5, GREEN, 600))
+    b.append(arrow("M270 232 L420 232 L420 311 L462 311", "amber"))
+    b.append(text(282, 227, "ask", 12.5, AMBER, 600))
+    for y, t, c, a in [(284, "yes: runs", GREEN, "green"), (314, "no: asks you", AMBER, "amber")]:
+        b.append(arrow(f"M270 {y + 12} L294 {y + 12}", a))
+        b.append(rect(297, y, 100, 24, fill=SURFACE2, rx=12))
+        b.append(text(347, y + 16.5, t, 12.5, c, 600, "middle"))
+    b.append(group(0, 368, 664, 112, "Levels change the default for step 3"))
+    for i, (n, s) in enumerate([("manual", "asks before anything that is not read-only"),
+                                ("auto-safe", "also allows commands rated safe"), ("yolo", "never asks")]):
+        y = 414 + i * 24
+        b.append(text(14, y, n, 13, FG, 700, mono=True))
+        b.append(text(110, y, s, 13, MUTED, 400))
+    save("permissions.svg", 672, 488, shifted(b))
 
 
 # --------------------------------------------------------------------------- screen
 def screen():
     W, H = 960, 600
     b = []
-    b.append(rect(20, 20, 920, 560, fill="#12141b", stroke=BORDER, rx=14, sw=1.5))
+    b.append(rect(20, 20, 920, 560, fill="#0b0c0d", stroke=BORDER, rx=14, sw=1.5))
     # status bar
     b.append(rect(20, 20, 920, 34, fill=SURFACE2, stroke=BORDER, rx=14))
     b.append(text(38, 42, "model", 12, MUTED, 400, mono=True))
@@ -372,7 +298,7 @@ def screen():
     b.append(label(50, 90, "Conversation"))
     b.append(rect(50, 104, 300, 40, fill=SURFACE2, stroke=BORDER, rx=8))
     b.append(text(62, 129, "Find why the truncation test fails.", 13.5, FG, 500))
-    b.append(rect(190, 158, 350, 84, fill="#162033", stroke=BLUE, rx=8))
+    b.append(rect(190, 158, 350, 84, fill="#15172b", stroke=BLUE, rx=8))
     for i, line in enumerate(["The test expects 20 lines but", "truncate.py counts bytes. I changed", "it to count lines and re-ran the test."]):
         b.append(text(204, 182 + i * 20, line, 13.5, FG, 400))
     b.append(rect(50, 256, 230, 40, fill=SURFACE2, stroke=BORDER, rx=8))
@@ -403,7 +329,7 @@ def screen():
     for i, (lvl, name, hot) in enumerate(tree):
         y = 326 + i * 20
         if hot:
-            b.append(rect(580, y - 13, 190, 19, fill="#2a2140", stroke="none", rx=4, sw=0))
+            b.append(rect(580, y - 13, 190, 19, fill="#231e36", stroke="none", rx=4, sw=0))
         b.append(text(590 + lvl * 16, y, name, 12, PURPLE if hot else FG, 600 if hot else 400, mono=True))
     b.append(rect(786, 318, 128, 160, fill=SURFACE2, stroke=BORDER, rx=6))
     b.append(text(796, 338, "truncate.py", 11.5, FG, 700, mono=True))

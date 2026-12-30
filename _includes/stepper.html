@@ -1,0 +1,19 @@
+{%- comment -%}
+A figure the reader can step through. Usage: {% include stepper.html id="agent-loop" %}
+Steps live in _data/steppers.yml. Without JavaScript it is a plain figure.
+{%- endcomment -%}
+{%- assign s = site.data.steppers[include.id] -%}
+<figure class="fig stepper">
+  <div class="stepper-stage">
+    <img src="{{ '/assets/posts/' | append: page.slug | append: '/' | append: s.src | relative_url }}" alt="{{ s.caption | escape }}" width="{{ s.width }}" height="{{ s.height }}" loading="lazy">
+    <svg class="stepper-mask" viewBox="0 0 {{ s.width }} {{ s.height }}" aria-hidden="true" hidden><path fill-rule="evenodd"/><rect rx="12"/></svg>
+  </div>
+  <ol class="stepper-steps" hidden>{% for step in s.steps %}<li data-box="{{ step.box | join: ',' }}">{{ step.text }}</li>{% endfor %}</ol>
+  <div class="stepper-bar" hidden>
+    <button type="button" data-act="back">Back</button>
+    <p class="stepper-text" aria-live="polite"></p>
+    <button type="button" data-act="next">Step through</button>
+  </div>
+  <figcaption>{{ s.caption }}</figcaption>
+</figure>
+<script src="{{ '/assets/js/stepper.js' | relative_url }}" defer></script>

@@ -1,0 +1,16 @@
+{%- comment -%}
+A post or project card. Usage:
+{% include card.html title="..." url="..." image="/assets/covers/x.svg" accent="green" meta="..." text="..." tags=list result="..." repo="..." class="card-feature" %}
+Everything except title is optional. Without an image (or a fallback) the card is text only.
+{%- endcomment -%}
+{%- assign art = include.image | default: include.fallback -%}
+<article class="card{% if include.accent %} accent-{{ include.accent }}{% endif %}{% if include.class %} {{ include.class }}{% endif %}{% unless art %} card-plain{% endunless %}">
+  {% if art %}<div class="card-art"><img src="{{ art | relative_url }}" alt="{{ include.image_alt | escape }}" width="1280" height="720"></div>{% endif %}
+  <div class="card-body">
+    <h3 class="card-title">{% if include.url %}<a href="{{ include.url | relative_url }}">{{ include.title }}</a>{% else %}{{ include.title }}{% endif %}</h3>
+    {% if include.text and include.text != "" %}<p class="card-text">{{ include.text }}</p>{% endif %}
+    {% if include.result and include.result != "" %}<p class="card-result">{{ include.result }}</p>{% endif %}
+    <div class="card-meta">{{ include.meta }}{% if include.tags and include.tags.size > 0 %}{% if include.meta %} · {% endif %}{{ include.tags | join: ", " }}{% endif %}</div>
+    {% if include.repo %}<a class="project-link" href="{{ include.repo }}">Code on GitHub <span aria-hidden="true">↗</span></a>{% endif %}
+  </div>
+</article>

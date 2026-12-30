@@ -8,7 +8,7 @@
   if (!article) return;
 
   const LIB = "https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js";
-  const bgColor = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() || "#101218";
+  const bgColor = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() || "#08090a";
   const title = (document.querySelector(".post-header h1") || {}).textContent || document.title;
 
   const h = (tag, cls, text) => {

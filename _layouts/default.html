@@ -3,10 +3,11 @@
 <head>
 {% include head.html %}
 </head>
-<body>
-<div class="site">
+<body{% if page.accent %} class="accent-{{ page.accent }}"{% endif %}>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="site{% if page.layout == 'post' %} site-post{% elsif page.wide %} site-wide{% endif %}">
   <header class="site-header">
-    {% if page.layout == "home" %}<span></span>{% else %}<a class="site-name" href="{{ '/' | relative_url }}">{{ site.title }}</a>{% endif %}
+    {% if page.layout == 'home' %}<span></span>{% else %}<a class="site-name" href="{{ '/' | relative_url }}">{{ site.title }}</a>{% endif %}
     <nav class="top-links">
       {% assign nav = "projects,subscribe,profile" | split: "," %}
       {% for item in nav %}
@@ -15,7 +16,7 @@
       {% endfor %}
     </nav>
   </header>
-  <main>
+  <main id="main">
     {{ content }}
   </main>
 </div>
